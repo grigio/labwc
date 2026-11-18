@@ -276,6 +276,11 @@ jobs:
           if ! gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
             gh release create "$tag" --repo "$GITHUB_REPOSITORY" \
               --title "labwc-blur $TAG" --notes "$notes"
+          else
+            # Keep notes in sync with PKGREL when republishing an existing
+            # release (e.g. a manual workflow_dispatch with a bumped pkgrel).
+            gh release edit "$tag" --repo "$GITHUB_REPOSITORY" \
+              --title "labwc-blur $TAG" --notes "$notes"
           fi
           # drop stale assets (e.g. previous pkgrel) before uploading
           for a in $(gh release view "$tag" --repo "$GITHUB_REPOSITORY" \
