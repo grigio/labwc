@@ -45,7 +45,6 @@ permissions:
 
 env:
   BRANCH: ext-background-effect
-  MASTER: master
 
 jobs:
   sync:
@@ -115,7 +114,12 @@ jobs:
           cp -a /tmp/rr-cache/. .git/rr-cache/ 2>/dev/null || true
 
           git checkout -B "$BRANCH" "origin/$BRANCH"
-          base=$(git merge-base "$BRANCH" "origin/$MASTER")
+          # The patch stack lives on top of an upstream tag, not on this
+          # fork's master (which does not track upstream tags).  Using master
+          # as the rebase base makes git replay upstream commits that are
+          # already in the tag, producing spurious conflicts such as README.md
+          # at 5361c0fa.  Anchor the rebase to the target tag instead.
+          base=$(git merge-base "$BRANCH" "$TAG")
 
           if ! git rebase --onto "$TAG" "$base" "$BRANCH"; then
             conflicts=$(git diff --name-only --diff-filter=U || true)
