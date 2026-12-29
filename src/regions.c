@@ -7,7 +7,7 @@
 #include <math.h>
 #include <string.h>
 #include <wlr/types/wlr_cursor.h>
-#include <wlr/types/wlr_scene.h>
+#include <scenefx/types/wlr_scene.h>
 #include <wlr/util/box.h>
 #include "common/lab-scene-rect.h"
 #include "common/list.h"
