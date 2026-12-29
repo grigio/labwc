@@ -8,7 +8,7 @@
 # below point at the most recent release.
 
 pkgname=labwc-blur
-pkgver=0.20.2
+pkgver=0.20.4
 pkgrel=1
 pkgdesc='Wayland compositor with ext-background-effect blur (labwc fork)'
 arch=('x86_64')
