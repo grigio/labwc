@@ -259,6 +259,7 @@ jobs:
             meson setup build-gcc-gdb -Dxwayland=enabled -Db_sanitize=undefined --werror
             meson compile -C build-gcc-gdb
             scripts/ci/smoke-test.sh build-gcc-gdb
+            scripts/ci/blur-test.sh build-gcc-gdb
           ' | $TARGET
 
       - name: Build with clang - runtime test
@@ -271,6 +272,7 @@ jobs:
             meson setup build-clang-gdb -Dxwayland=enabled -Db_sanitize=undefined --werror
             meson compile -C build-clang-gdb
             scripts/ci/smoke-test.sh build-clang-gdb
+            scripts/ci/blur-test.sh build-clang-gdb
           ' | $TARGET
 
       - name: Build with gcc - runtime leak test
